@@ -1,6 +1,6 @@
 // Service worker de Kroneternus: la app funciona sin conexión.
 // Para forzar una actualización en todos los dispositivos, subí el número de VERSION.
-const VERSION = 'kro-v9';
+const VERSION = 'kro-v10';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './logo.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
