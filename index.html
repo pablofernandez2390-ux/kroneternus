@@ -101,17 +101,20 @@ body.battle #okmove,body.battle #fbar,body.battle #log,body.battle #cmenu,body.b
 #cover.ld .bgb,#cover.ld .bgm{opacity:1}
 #cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,#07050fd0 0,#07050f66 16%,#07050f00 34%,#07050f00 50%,#07050fcc 80%,#07050ff0 100%)}
 #cover .cwrap{position:relative;z-index:2;width:var(--col);height:100%;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(2.2vh,env(safe-area-inset-top)) 0 max(2.4vh,calc(env(safe-area-inset-bottom) + 6px))}
-#cover .ctop{display:flex;flex-direction:column;align-items:center;gap:calc(var(--col)*.02)}
-#cemb{display:block;width:calc(var(--col)*.34);height:auto;aspect-ratio:560/593;filter:drop-shadow(0 0 10px #000c) drop-shadow(0 0 24px #b05cffaa);animation:cembin 1.4s cubic-bezier(.2,1.2,.4,1) both,cembp 4.5s ease-in-out 1.4s infinite}
+#cover .ctop{position:absolute;left:0;right:0;top:54%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:calc(var(--col)*.03)}
+#cemb{display:block;width:calc(var(--col)*.3);height:auto;aspect-ratio:560/593;filter:drop-shadow(0 0 10px #000c) drop-shadow(0 0 24px #b05cffaa);animation:cembin 1.4s cubic-bezier(.2,1.2,.4,1) both,cembp 4.5s ease-in-out 1.4s infinite}
+#cover .tt{position:relative;display:block;width:calc(var(--col)*.92);animation:ttin 1.6s .5s both}
+#cover .tt img{display:block;width:100%;height:auto}
+#cover .tt::before{content:"";position:absolute;left:-14%;right:-14%;top:-55%;bottom:-55%;z-index:0;background:radial-gradient(ellipse at 50% 50%,#000f 0,#000c 38%,#0006 58%,#0000 74%);filter:blur(calc(var(--col)*.02));animation:halo 6s ease-in-out infinite;pointer-events:none}
+@keyframes halo{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.06,1.12)}}
+#cover .tt #ctit{position:relative;z-index:2;filter:drop-shadow(0 0 6px #a14bff77)}
+#cover .aura{position:absolute;left:0;top:0;z-index:1;pointer-events:none}
+#cover .aura.a1{filter:brightness(0) drop-shadow(0 0 calc(var(--col)*.012) #000) drop-shadow(0 0 calc(var(--col)*.025) #000) drop-shadow(0 0 calc(var(--col)*.04) #000);animation:smk1 5s ease-in-out infinite}
+#cover .aura.a2{filter:brightness(0) drop-shadow(0 0 calc(var(--col)*.05) #000) drop-shadow(0 0 calc(var(--col)*.05) #000) drop-shadow(0 0 calc(var(--col)*.07) #000);animation:smk2 8s ease-in-out infinite}
+#cover .aura.a3{filter:brightness(0) drop-shadow(0 0 calc(var(--col)*.09) #5a1fb8) drop-shadow(0 0 calc(var(--col)*.06) #2a0a58);opacity:.5;animation:smk3 7s ease-in-out infinite}
 @keyframes cembin{0%{opacity:0;transform:scale(.4) rotate(-40deg)}100%{opacity:1;transform:none}}
 @keyframes cembp{0%,100%{transform:scale(1);filter:drop-shadow(0 0 10px #000c) drop-shadow(0 0 20px #b05cff88)}50%{transform:scale(1.035);filter:drop-shadow(0 0 10px #000c) drop-shadow(0 0 34px #d08bffee)}}
-#cover .tt{position:relative;display:block;font:900 calc(var(--col)*.1)/1.05 KroFont,Georgia,serif;letter-spacing:.05em;white-space:nowrap;animation:ttin 1.6s .5s both}
 @keyframes ttin{0%{opacity:0;transform:translateY(18px) scale(.9);letter-spacing:.2em}100%{opacity:1;transform:none;letter-spacing:.05em}}
-#cover .tt h1{position:relative;z-index:2;margin:0;font:inherit;letter-spacing:inherit;background:linear-gradient(180deg,#f6e9ff 0%,#cf9bff 36%,#9140f5 68%,#52199f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px #1d0640;filter:drop-shadow(0 0 6px #a14bff77)}
-#cover .aura{position:absolute;left:0;top:0;width:100%;z-index:1;pointer-events:none;user-select:none}
-#cover .aura.a1{color:#000;-webkit-text-stroke:calc(var(--col)*.045) #000;filter:blur(calc(var(--col)*.016));animation:smk1 5s ease-in-out infinite}
-#cover .aura.a2{color:#0c0019;-webkit-text-stroke:calc(var(--col)*.12) #000;filter:blur(calc(var(--col)*.045));opacity:1;animation:smk2 8s ease-in-out infinite}
-#cover .aura.a3{color:#3a0f78;-webkit-text-stroke:calc(var(--col)*.17) #2a0a58;filter:blur(calc(var(--col)*.08));opacity:.5;animation:smk3 7s ease-in-out infinite}
 @keyframes smk1{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.02,1.06) translateY(-1px);opacity:.8}}
 @keyframes smk2{0%,100%{transform:translate(0,0) scale(1.02)}33%{transform:translate(2px,-3px) scale(1.05,1.12)}66%{transform:translate(-2px,2px) scale(1.03,1.08)}}
 @keyframes smk3{0%,100%{opacity:.25;transform:scale(1.04)}50%{opacity:.55;transform:scale(1.08,1.2) translateY(-4px)}}
@@ -124,7 +127,7 @@ body.battle #okmove,body.battle #fbar,body.battle #log,body.battle #cmenu,body.b
 #cover .smoke i:nth-child(5){left:76%;animation-delay:4.8s;animation-duration:7.5s}
 @keyframes fume{0%{opacity:0;transform:translateY(25%) scale(.7)}25%{opacity:.85}100%{opacity:0;transform:translateY(-55%) scale(1.4,1.2)}}
 #cover .sub{margin-top:calc(var(--col)*.012);font-size:max(12px,calc(var(--col)*.036));color:#eadcff;letter-spacing:1px;text-shadow:0 0 4px #000,0 0 10px #000,0 0 18px #000;animation:ttin 1.6s 1s both}
-#cover .cbot{display:flex;flex-direction:column;align-items:center;width:100%}
+#cover .cbot{margin-top:auto;display:flex;flex-direction:column;align-items:center;width:100%}
 #cover .cver{margin-top:8px;font-size:11px;color:#b9aee0;text-shadow:0 0 6px #000,0 0 10px #000}
 #cover .cbtns{position:relative;z-index:2;display:flex;flex-direction:column;gap:12px;width:min(78%,300px)}
 #cover .cbtns button{font-size:18px;padding:14px 18px;border-radius:12px;border:2px solid #ffd54f;background:linear-gradient(180deg,#5b2bd6,#3a1a99);color:#fff;font-weight:700;box-shadow:0 4px 18px #000a}
@@ -146,7 +149,7 @@ body.battle #okmove,body.battle #fbar,body.battle #log,body.battle #cmenu,body.b
 </style></head><body>
 <div id="hud"></div><div id="log"></div>
 <div id="mmenu"></div><div id="info"></div>
-<div id="cover"><img class="bgb" src="img/portada.jpg" alt=""><img class="bgm" src="img/portada.jpg" alt=""><div class="shade"></div><div class="cwrap"><div class="ctop"><img id="cemb" src="img/emblema_menu.png" alt="Kroneternus"><div class="tt"><div class="smoke"><i></i><i></i><i></i><i></i><i></i></div><span class="aura a3" aria-hidden="true">KRONETERNUS</span><span class="aura a2" aria-hidden="true">KRONETERNUS</span><span class="aura a1" aria-hidden="true">KRONETERNUS</span><h1>KRONETERNUS</h1></div><div class="sub">Juego cooperativo de rol y estrategia</div></div><div class="cbot"><div class="cbtns"><button id="ccont" style="display:none">▶ Continuar partida<small></small></button><button id="cplay">▶ Jugar</button><button id="cinst">📲 Instalar en el dispositivo</button></div><div class="cmsg" id="cmsg"></div><div class="cver">Prototipo · etapa 1</div></div></div></div>
+<div id="cover"><img class="bgb" src="img/portada.jpg" alt=""><img class="bgm" src="img/portada.jpg" alt=""><div class="shade"></div><div class="cwrap"><div class="ctop"><img id="cemb" src="img/emblema_menu.png" alt="Kroneternus"><div class="tt"><div class="smoke"><i></i><i></i><i></i><i></i><i></i></div><img class="aura a3" src="img/titulo.png" alt=""><img class="aura a2" src="img/titulo.png" alt=""><img class="aura a1" src="img/titulo.png" alt=""><img id="ctit" src="img/titulo.png" alt="Kroneternus"></div><div class="sub">Juego cooperativo de rol y estrategia</div></div><div class="cbot"><div class="cbtns"><button id="ccont" style="display:none">▶ Continuar partida<small></small></button><button id="cplay">▶ Jugar</button><button id="cinst">📲 Instalar en el dispositivo</button></div><div class="cmsg" id="cmsg"></div><div class="cver">Prototipo · etapa 1</div></div></div></div>
 <button id="xbtn">✕</button><div id="okmove"><button id="okgo">✔ Mover aquí</button><button id="okcancel">Cancelar</button><button id="end">⏭ Terminar turno</button></div><div id="anchbar"></div><div id="choose"></div><div id="spec"></div><div id="pstate"></div><div id="arena"></div><div id="vbanner"></div><div id="vflash"></div>
 <div id="cam"><button id="zin">＋</button><button id="zout">−</button><button id="rl">⟲</button><button id="rr">⟳</button></div>
 <div id="dicebar"><span id="dres"></span><button id="dok">OK</button></div>
