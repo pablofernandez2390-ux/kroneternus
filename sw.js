@@ -1,7 +1,7 @@
 // Service worker de Kroneternus: la app funciona sin conexión.
 // Para forzar una actualización en todos los dispositivos, subí el número de VERSION.
-const VERSION = 'kro-v26';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './logo.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './img/loseta_almacen.png', './img/loseta_amatista.png', './img/loseta_arboles.png', './img/loseta_casas.png', './img/loseta_fauna.png', './img/loseta_herreria.png', './img/loseta_mercado.png', './img/loseta_molino.png', './img/loseta_monasterio.png', './img/loseta_ruinas.png', './img/loseta_ruinas_cofre.png', './img/loseta_taller.png', './img/loseta_tierra.png', './img/loseta_tierra_cofre.png'];
+const VERSION = 'kro-v27';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './img/portada.jpg', './img/emblema_menu.png', './img/loseta_almacen.png', './img/loseta_amatista.png', './img/loseta_arboles.png', './img/loseta_casas.png', './img/loseta_fauna.png', './img/loseta_herreria.png', './img/loseta_mercado.png', './img/loseta_molino.png', './img/loseta_monasterio.png', './img/loseta_ruinas.png', './img/loseta_ruinas_cofre.png', './img/loseta_taller.png', './img/loseta_tierra.png', './img/loseta_tierra_cofre.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
